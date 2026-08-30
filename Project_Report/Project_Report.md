@@ -377,3 +377,11 @@ The home page provides an entry point to the OneTap Emergency application and al
 9. [Testing](#9-testing)
 10. [Conclusion](#10-conclusion)
 11. [Future Enhancements](#11-future-enhancements)
+
+## Emergency Status
+
+The status page displays the current state of an emergency request so that the user can track its progress.
+
+![Emergency Status - Active](screenshots/Screenshot%202026-08-30%20210154.png)
+
+*Figure 2: Emergency Status - ACTIVE*
