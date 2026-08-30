@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Emergency Contacts - OneTap Emergency</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🚑 OneTap Emergency</h1>
+
+        <h2>Emergency Contacts</h2>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Contact Name"
+                required
+            >
+
+            <br><br>
+
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Contact Phone Number"
+                required
+                <br><br>
+
+<input
+    type="email"
+    name="email"
+    placeholder="Contact Email Address"
+    required
+>
+            >
+
+            <br><br>
+
+            <input
+                type="text"
+                name="relationship"
+                placeholder="Relationship (Parent, Friend, etc.)"
+            >
+
+            <br><br>
+
+            <button type="submit">
+                Add Contact
+            </button>
+
+        </form>
+
+        <hr>
+
+        <h2>Saved Contacts</h2>
+
+        {% if contacts %}
+
+            {% for contact in contacts %}
+
+                <div class="emergency-card">
+
+                    <h3>{{ contact.name }}</h3>
+
+                    <p>
+                        <strong>Phone:</strong>
+                        {{ contact.phone }}
+                    </p>
+
+                    <p>
+                        <strong>Relationship:</strong>
+                        {{ contact.relationship or "Not specified" }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No emergency contacts saved yet.</p>
+
+        {% endif %}
+
+        <br>
+
+        <button onclick="window.location.href='/dashboard'">
+            Back to Dashboard
+        </button>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Responder Dashboard - OneTap Emergency</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🚑 Responder Dashboard</h1>
+
+        <h2>Active Emergencies</h2>
+
+        {% if emergencies %}
+
+            <div id="map"></div>
+
+            {% for emergency in emergencies %}
+
+                <div class="emergency-card">
+
+                    <h3>Emergency #{{ emergency.id }}</h3>
+
+                    <p>
+                        <strong>Type:</strong>
+                        {{ emergency.emergency_type }}
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ emergency.latitude }},
+                        {{ emergency.longitude }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        {{ emergency.status }}
+                    </p>
+
+                    {% if emergency.status == "ACTIVE" %}
+
+    <form method="POST"
+          action="{{ url_for('accept_emergency', emergency_id=emergency.id) }}">
+
+        <button type="submit">
+            Accept Emergency
+        </button>
+
+    </form>
+
+{% endif %}
+
+                    {% if emergency.status == "ACCEPTED" %}
+    <form method="POST"
+          action="{{ url_for('resolve_emergency', emergency_id=emergency.id) }}">
+
+        <button type="submit">
+            ✅ Resolve Emergency
+        </button>
+
+    </form>
+{% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No active emergencies right now.</p>
+
+        {% endif %}
+
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    {% if emergencies %}
+
+    <script>
+        const emergencies = {{ emergencies | tojson }};
+
+        const firstEmergency = emergencies[0];
+
+        const map = L.map("map").setView(
+            [
+                firstEmergency.latitude,
+                firstEmergency.longitude
+            ],
+            15
+        );
+
+        L.tileLayer(
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                maxZoom: 19,
+                attribution: "&copy; OpenStreetMap contributors"
+            }
+        ).addTo(map);
+
+        emergencies.forEach(function(emergency) {
+
+            const marker = L.marker([
+                emergency.latitude,
+                emergency.longitude
+            ]).addTo(map);
+
+            marker.bindPopup(
+                "<strong>Emergency #" +
+                emergency.id +
+                "</strong><br>" +
+                emergency.emergency_type +
+                "<br>Status: " +
+                emergency.status
+            );
+        });
+    </script>
+
+    {% endif %}
+
+</body>
+</html>

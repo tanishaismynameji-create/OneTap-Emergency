@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - OneTap Emergency</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🚑 OneTap Emergency</h1>
+
+        <h2>Emergency Dashboard</h2>
+
+        <p>Welcome to your emergency dashboard.</p>
+
+        <button id="sosButton">🚨 SOS</button>
+
+        <br><br>
+<button onclick="window.location.href='/contacts'">
+    👥 Emergency Contacts
+</button>
+
+<br><br>
+
+<button onclick="window.location.href='/status'">
+    🚨 Emergency Status
+</button>
+
+<br><br>
+        <button onclick="window.location.href='/logout'">
+            Logout
+        </button>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Emergency Status - OneTap Emergency</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🚨 Emergency Status</h1>
+
+        {% if emergency %}
+
+            <div class="emergency-card">
+
+                <h2>Emergency #{{ emergency.id }}</h2>
+
+                <p>
+                    <strong>Type:</strong>
+                    {{ emergency.emergency_type }}
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    {{ emergency.latitude }},
+                    {{ emergency.longitude }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    {{ emergency.status }}
+                </p>
+
+                {% if emergency.status == "ACTIVE" %}
+
+                    <p>🚑 Waiting for a responder to accept your emergency.</p>
+
+                {% elif emergency.status == "ACCEPTED" %}
+
+                    <p>✅ A responder has accepted your emergency.</p>
+
+                {% elif emergency.status == "RESOLVED" %}
+
+                    <p>✔️ Your emergency has been resolved.</p>
+
+                {% endif %}
+
+            </div>
+
+        {% else %}
+
+            <p>No emergency request found.</p>
+
+        {% endif %}
+
+        <br>
+
+        <button onclick="window.location.href='/dashboard'">
+            Back to Dashboard
+        </button>
+
+    </div>
+
+</body>
+</html>
